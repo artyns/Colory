@@ -1,0 +1,783 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Colory — Color your world</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --page:#f1eaf2;
+    --surface:#e8dce9;
+    --surface-2:#dccbdd;
+    --text:#211624;
+    --muted:#79677d;
+    --border:#cbb6ce;
+    --primary:#171717;
+    --secondary:#061a14;
+    --accent:#a3121b;
+    --hero-text:#fff;
+    --button-text:#fff;
+    --tag-bg:#d8c6dc;
+    --tag-text:#39283e;
+    --input-bg:#e4d6e6;
+    --shadow:0 15px 40px rgba(0,0,0,.08);
+    --accent-soft:#ead0d6;
+    --primary-soft:#e2d5e5;
+    color-scheme:light;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+    font-family:'DM Sans',sans-serif;
+    background:var(--page);
+    color:var(--text);
+    transition:background .35s,color .35s;
+}
+
+button,input{font:inherit}
+button{cursor:pointer}
+.container{width:min(1180px,90%);margin:auto}
+
+/* HEADER */
+
+header{
+    padding:24px 0;
+    border-bottom:1px solid var(--border);
+    background:var(--surface);
+    transition:background .35s,border .35s;
+}
+
+.nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:800;
+    letter-spacing:-1.5px;
+}
+
+.logo span{color:var(--accent)}
+
+.nav-right{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.search{
+    width:220px;
+    background:var(--input-bg);
+    border:1px solid var(--border);
+    border-radius:12px;
+    padding:11px 15px;
+    color:var(--text);
+    outline:none;
+}
+
+.search:focus{border-color:var(--accent)}
+
+.icon-btn{
+    width:43px;
+    height:43px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:var(--surface-2);
+    color:var(--text);
+    font-size:18px;
+}
+
+/* HERO */
+
+.hero{
+    margin:45px 0 75px;
+    min-height:390px;
+    border-radius:24px;
+    overflow:hidden;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    background:var(--primary);
+    color:var(--hero-text);
+    box-shadow:var(--shadow);
+}
+
+.hero-content{
+    padding:65px 55px;
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    justify-content:center;
+}
+
+.eyebrow{
+    font-size:12px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    opacity:.8;
+    margin-bottom:20px;
+    color:var(--accent);
+}
+
+.hero h1{
+    font-size:clamp(42px,5vw,68px);
+    line-height:1.03;
+    letter-spacing:-4px;
+    max-width:470px;
+}
+
+.hero p{
+    margin-top:20px;
+    line-height:1.7;
+    opacity:.8;
+    max-width:390px;
+}
+
+.hero-image{
+    min-height:390px;
+    background:
+        linear-gradient(90deg,var(--primary),transparent 55%),
+        url('https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=1000&auto=format&fit=crop')
+        center/cover;
+    filter:saturate(.9);
+}
+
+/* SECTION */
+
+.section-heading{
+    display:flex;
+    align-items:end;
+    justify-content:space-between;
+    margin-bottom:28px;
+    gap:20px;
+}
+
+.section-heading h2{
+    font-size:32px;
+    letter-spacing:-1.5px;
+}
+
+.section-heading p{
+    color:var(--muted);
+    font-size:14px;
+    margin-top:7px;
+}
+
+/* PALETTE CARDS */
+
+.palette-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:22px;
+}
+
+.palette-card{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:18px;
+    padding:14px;
+    transition:transform .2s,background .35s,border .35s;
+    box-shadow:var(--shadow);
+}
+
+.palette-card:hover{transform:translateY(-5px)}
+
+.palette-colors{
+    height:155px;
+    display:flex;
+    overflow:hidden;
+    border-radius:12px;
+    margin-bottom:17px;
+}
+
+.color-block{
+    flex:1;
+    transition:flex .25s;
+    position:relative;
+}
+
+.color-block:hover{flex:1.5}
+
+.palette-info{padding:2px 3px}
+.palette-info h3{font-size:17px;margin-bottom:10px}
+
+.tags{
+    display:flex;
+    flex-wrap:wrap;
+    gap:6px;
+    margin-bottom:17px;
+}
+
+.tag{
+    font-size:11px;
+    padding:5px 9px;
+    background:var(--tag-bg);
+    color:var(--tag-text);
+    border-radius:30px;
+}
+
+.card-actions{display:flex;gap:8px}
+
+.btn{
+    border:none;
+    border-radius:10px;
+    padding:11px 13px;
+    font-size:12px;
+    font-weight:700;
+    transition:opacity .2s,background .3s,color .3s;
+}
+
+.btn:hover{opacity:.8}
+
+.btn-primary{
+    flex:1;
+    background:var(--primary);
+    color:var(--button-text);
+}
+
+.btn-secondary{
+    background:var(--surface-2);
+    color:var(--text);
+    border:1px solid var(--border);
+}
+
+/* STUDIO */
+
+.studio{margin:100px 0}
+
+.studio-box{
+    background:var(--surface);
+    border:1px solid var(--border);
+    border-radius:22px;
+    padding:30px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:35px;
+    box-shadow:var(--shadow);
+}
+
+.studio-controls{
+    display:flex;
+    flex-direction:column;
+    gap:22px;
+}
+
+.studio-controls h2{font-size:27px;letter-spacing:-1px}
+.studio-controls p{color:var(--muted);font-size:13px}
+
+.color-control{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    padding-bottom:15px;
+    border-bottom:1px solid var(--border);
+}
+
+.color-control label{font-size:13px;font-weight:600}
+.color-inputs{display:flex;align-items:center;gap:8px}
+.color-picker{width:38px;height:38px;border:none;background:transparent;cursor:pointer}
+
+.hex-input{
+    width:95px;
+    background:var(--input-bg);
+    border:1px solid var(--border);
+    color:var(--text);
+    border-radius:8px;
+    padding:9px;
+    font-size:12px;
+    text-transform:uppercase;
+}
+
+.studio-preview{display:flex;flex-direction:column;gap:12px}
+
+.preview-card{
+    flex:1;
+    min-height:220px;
+    border-radius:16px;
+    padding:25px;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    background:var(--preview-page);
+    color:var(--preview-text);
+    border:1px solid var(--preview-border);
+}
+
+.preview-card h3{font-size:24px}
+.preview-card p{font-size:13px;opacity:.7}
+.preview-swatches{display:flex;gap:8px}
+.preview-swatches span{width:38px;height:38px;border-radius:9px}
+
+.studio-actions{display:flex;flex-wrap:wrap;gap:9px}
+.studio-actions button{flex:1;min-width:100px}
+
+/* FOOTER */
+
+footer{
+    border-top:1px solid var(--border);
+    padding:45px 0;
+    background:var(--surface);
+}
+
+.footer-content{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:25px;
+}
+
+.footer-content h2{font-size:25px;margin-bottom:12px}
+
+.footer-links{
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px;
+}
+
+.footer-links a{
+    color:var(--muted);
+    text-decoration:none;
+    font-size:13px;
+}
+
+.footer-links a:hover{color:var(--accent)}
+.footer-copy{color:var(--muted);font-size:11px;margin-top:30px}
+
+/* DONATE */
+
+.donate-section{margin-top:25px}
+
+.donate-modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    z-index:1000;
+    background:rgba(0,0,0,.65);
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+
+.donate-modal.active{display:flex}
+
+.donate-content{
+    width:min(450px,100%);
+    background:var(--surface);
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:28px;
+    position:relative;
+    box-shadow:var(--shadow);
+}
+
+.donate-content h2{font-size:26px;margin-bottom:8px}
+.donate-content>p{color:var(--muted);font-size:13px;margin-bottom:25px}
+
+.donate-close{
+    position:absolute;
+    top:15px;
+    right:18px;
+    background:transparent;
+    border:none;
+    color:var(--text);
+    font-size:25px;
+}
+
+.wallet-item{
+    padding:15px 0;
+    border-top:1px solid var(--border);
+}
+
+.wallet-item strong{
+    display:block;
+    font-size:13px;
+    margin-bottom:12px;
+}
+
+.wallet-address{display:flex;align-items:center;gap:8px}
+
+.wallet-address code{
+    flex:1;
+    min-width:0;
+    overflow-wrap:anywhere;
+    font-size:10px;
+    color:var(--muted);
+}
+
+.wallet-address button{flex-shrink:0}
+
+/* RESPONSIVE */
+
+@media(max-width:850px){
+    .palette-grid{grid-template-columns:repeat(2,1fr)}
+    .hero-content{padding:40px 30px}
+    .studio-box{grid-template-columns:1fr}
+}
+
+@media(max-width:600px){
+    .search{width:130px}
+    .hero{grid-template-columns:1fr}
+    .hero-content{padding:45px 28px}
+    .hero-image{min-height:230px;background-position:center 35%}
+    .palette-grid{grid-template-columns:1fr}
+    .section-heading{align-items:flex-start;flex-direction:column}
+    .footer-content{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav">
+    <div class="logo">colory<span>.</span></div>
+    <div class="nav-right">
+        <input id="searchInput" class="search" placeholder="Search palettes...">
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">☾</button>
+    </div>
+</div>
+</header>
+
+<main class="container">
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="eyebrow">Explore colors / 2026</div>
+        <h1>COLOR YOUR WORLD.</h1>
+        <p>Discover beautiful color combinations and bring your creative ideas to life.</p>
+    </div>
+    <div class="hero-image"></div>
+</section>
+
+<section>
+    <div class="section-heading">
+        <div>
+            <h2>Explore palettes.</h2>
+            <p>Curated color combinations for your next project.</p>
+        </div>
+        <p id="paletteCount">17 palettes</p>
+    </div>
+    <div class="palette-grid" id="paletteGrid"></div>
+</section>
+
+<section class="studio">
+    <div class="section-heading">
+        <div>
+            <h2>Palette Studio.</h2>
+            <p>Create your own color combination.</p>
+        </div>
+    </div>
+
+    <div class="studio-box">
+        <div class="studio-controls">
+            <div>
+                <h2>Make it yours.</h2>
+                <p>Choose three colors and preview your palette.</p>
+            </div>
+
+            <div class="color-control">
+                <label>Primary</label>
+                <div class="color-inputs">
+                    <input type="color" class="color-picker" id="primaryPicker">
+                    <input class="hex-input" id="primaryHex">
+                </div>
+            </div>
+
+            <div class="color-control">
+                <label>Secondary</label>
+                <div class="color-inputs">
+                    <input type="color" class="color-picker" id="secondaryPicker">
+                    <input class="hex-input" id="secondaryHex">
+                </div>
+            </div>
+
+            <div class="color-control">
+                <label>Accent</label>
+                <div class="color-inputs">
+                    <input type="color" class="color-picker" id="accentPicker">
+                    <input class="hex-input" id="accentHex">
+                </div>
+            </div>
+
+            <div class="studio-actions">
+                <button class="btn btn-secondary" id="resetStudio">Reset</button>
+                <button class="btn btn-secondary" id="copyStudio">Copy CSS</button>
+                <button class="btn btn-primary" id="applyStudio">Apply</button>
+            </div>
+        </div>
+
+        <div class="studio-preview">
+            <div class="preview-card" id="previewCard">
+                <div>
+                    <h3>Creative ideas.</h3>
+                    <p>Your colors, your identity.</p>
+                </div>
+                <div class="preview-swatches">
+                    <span id="previewPrimary"></span>
+                    <span id="previewSecondary"></span>
+                    <span id="previewAccent"></span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer>
+<div class="container">
+    <div class="footer-content">
+        <div>
+            <h2>Let's connect.</h2>
+            <div class="footer-links">
+                <a href="mailto:me@theartin.cv">me@theartin.cv</a>
+                <a href="https://t.me/NexAfe" target="_blank" rel="noopener">Telegram: @NexAfe</a>
+            </div>
+            <div class="donate-section">
+                <button class="btn btn-primary" id="donateBtn">♥ Donate</button>
+            </div>
+        </div>
+        <div class="logo">colory<span>.</span></div>
+    </div>
+    <div class="footer-copy">© 2026 Colory. Made for color lovers.</div>
+</div>
+</footer>
+
+<div class="donate-modal" id="donateModal">
+    <div class="donate-content">
+        <button class="donate-close" id="donateClose">×</button>
+        <h2>Support Colory.</h2>
+        <p>Support the project with a crypto donation.</p>
+
+        <div class="wallet-item">
+            <strong>TON Network (W5)</strong>
+            <div class="wallet-address">
+                <code>UQD9c67kTgbSpYVOVhM--bA9M1Tfx5Ivn7e9VaszIb71Yfh_</code>
+                <button class="btn btn-secondary copy-wallet">Copy</button>
+            </div>
+        </div>
+
+        <div class="wallet-item">
+            <strong>TRON Network (TRC20)</strong>
+            <div class="wallet-address">
+                <code>TQNCoRg9fZ7VrpqHoFqFHfeKt1cEq6NigZ</code>
+                <button class="btn btn-secondary copy-wallet">Copy</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+
+const palettes=[
+{name:"Midnight Forest",tags:["#dark","#nature","#blog"],colors:["#171717","#061A14","#A3121B"]},
+{name:"Electric Violet",tags:["#creative","#gaming","#neon"],colors:["#8A2BE2","#171717","#F8E71C"]},
+{name:"Warm Earth",tags:["#minimal","#nature","#lifestyle"],colors:["#6B4F3D","#C76A2E","#F5D7A7"]},
+{name:"Candy Pop",tags:["#fashion","#blog","#pink"],colors:["#0593C6","#FCFFFF","#D83995"]},
+{name:"Cyberpunk",tags:["#gaming","#tech","#dark"],colors:["#02070A","#0297DE","#FC734D"]},
+{name:"Cotton Candy",tags:["#soft","#beauty","#portfolio"],colors:["#09318D","#FFFFFF","#FD91CC"]},
+{name:"Ocean Fire",tags:["#business","#modern","#tech"],colors:["#03203D","#639CC5","#EB2F33"]},
+{name:"Vintage Bloom",tags:["#vintage","#fashion","#blog"],colors:["#F0D5EB","#474329","#FC75B4"]},
+{name:"Digital Dream",tags:["#messenger","#social","#modern"],colors:["#FAC7E1","#A5467C","#004AFD"]},
+{name:"Deep Ocean",tags:["#ocean","#dark","#modern"],colors:["#0D1B2A","#1B263B","#E63946"]},
+{name:"Royal Amethyst",tags:["#purple","#creative","#luxury"],colors:["#2D1B4E","#9B59B6","#F1C40F"]},
+{name:"Desert Sunset",tags:["#earth","#warm","#vintage"],colors:["#3D2B1F","#C45C26","#F4E4BC"]},
+{name:"Neon Horizon",tags:["#tech","#neon","#gaming"],colors:["#0A1628","#00B4D8","#FF6B6B"]},
+{name:"Crimson Night",tags:["#dark","#red","#minimal"],colors:["#1A1A2E","#E94560","#F5F5F5"]},
+{name:"Autumn Ember",tags:["#autumn","#orange","#business"],colors:["#2C3E50","#E67E22","#ECF0F1"]},
+{name:"Pink Royale",tags:["#pink","#fashion","#beauty"],colors:["#4A0E4E","#FF4D94","#FFF0F5"]},
+{name:"Golden Abyss",tags:["#dark","#gold","#elegant"],colors:["#0F2027","#203A43","#F39C12"]}
+];
+
+const defaultPalette=[...palettes[0].colors];
+
+function isValidPalette(value){
+    return Array.isArray(value)&&value.length===3&&
+        value.every(c=>typeof c==="string"&&/^#[0-9A-Fa-f]{6}$/.test(c));
+}
+
+function loadPalette(){
+    try{
+        const saved=JSON.parse(localStorage.getItem("colory-palette"));
+        if(isValidPalette(saved))return saved.map(c=>c.toUpperCase());
+    }catch(e){console.warn("Invalid saved palette",e)}
+    return [...defaultPalette];
+}
+
+let currentPalette=loadPalette();
+let currentMode=localStorage.getItem("colory-theme")==="dark"?"dark":"light";
+
+function hexToRgb(hex){
+    hex=hex.replace("#","");
+    return{
+        r:parseInt(hex.slice(0,2),16),
+        g:parseInt(hex.slice(2,4),16),
+        b:parseInt(hex.slice(4,6),16)
+    };
+}
+
+function rgbToHex(r,g,b){
+    return "#"+[r,g,b].map(v=>
+        Math.round(v).toString(16).padStart(2,"0")
+    ).join("").toUpperCase();
+}
+
+function hexToHsl(hex){
+    let {r,g,b}=hexToRgb(hex);
+    r/=255;g/=255;b/=255;
+    const max=Math.max(r,g,b),min=Math.min(r,g,b);
+    let h=0,s=0;
+    const l=(max+min)/2;
+
+    if(max!==min){
+        const d=max-min;
+        s=l>.5?d/(2-max-min):d/(max+min);
+        switch(max){
+            case r:h=(g-b)/d+(g<b?6:0);break;
+            case g:h=(b-r)/d+2;break;
+            default:h=(r-g)/d+4;
+        }
+        h*=60;
+    }
+    return{h,s:s*100,l:l*100};
+}
+
+function hslToHex(h,s,l){
+    h=((h%360)+360)%360;
+    s/=100;l/=100;
+    const c=(1-Math.abs(2*l-1))*s;
+    const x=c*(1-Math.abs((h/60)%2-1));
+    const m=l-c/2;
+    let r=0,g=0,b=0;
+
+    if(h<60){r=c;g=x}
+    else if(h<120){r=x;g=c}
+    else if(h<180){g=c;b=x}
+    else if(h<240){g=x;b=c}
+    else if(h<300){r=x;b=c}
+    else{r=c;b=x}
+
+    return rgbToHex((r+m)*255,(g+m)*255,(b+m)*255);
+}
+
+function luminance(hex){
+    const {r,g,b}=hexToRgb(hex);
+    const values=[r,g,b].map(v=>{
+        v/=255;
+        return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;
+    });
+    return .2126*values[0]+.7152*values[1]+.0722*values[2];
+}
+
+function readableText(hex){
+    return luminance(hex)>.42?"#171717":"#FFFFFF";
+}
+
+function mixColors(a,b,amount){
+    const A=hexToRgb(a),B=hexToRgb(b);
+    return rgbToHex(
+        A.r+(B.r-A.r)*amount,
+        A.g+(B.g-A.g)*amount,
+        A.b+(B.b-A.b)*amount
+    );
+}
+
+/* STRONGER PALETTE COLOR INFLUENCE */
+
+function generateTheme(palette,mode){
+    if(!isValidPalette(palette))palette=defaultPalette;
+
+    const [primary,secondary,accent]=palette;
+    const p=hexToHsl(primary);
+    const s=hexToHsl(secondary);
+    const a=hexToHsl(accent);
+
+    // Primary controls the whole neutral color family.
+    // Secondary adds a stronger secondary tint.
+    // Accent is used for interactive elements and highlights.
+
+    const page=mode==="dark"
+        ?mixColors(hslToHex(p.h,Math.max(20,p.s*.48),8),secondary,.28)
+        :mixColors(hslToHex(p.h,Math.max(25,p.s*.48),96),secondary,.12);
+
+    const surface=mode==="dark"
+        ?mixColors(hslToHex(p.h,Math.max(25,p.s*.55),13),secondary,.25)
+        :mixColors(hslToHex(p.h,Math.max(30,p.s*.55),91),secondary,.15);
+
+    const surface2=mode==="dark"
+        ?mixColors(hslToHex(p.h,Math.max(30,p.s*.65),19),secondary,.22)
+        :mixColors(hslToHex(p.h,Math.max(35,p.s*.65),85),secondary,.18);
+
+    const border=mode==="dark"
+        ?mixColors(hslToHex(p.h,Math.max(30,p.s*.7),29),accent,.16)
+        :mixColors(hslToHex(p.h,Math.max(35,p.s*.7),77),accent,.22);
+
+    const text=mode==="dark"
+        ?hslToHex(p.h,Math.max(5,p.s*.15),96)
+        :hslToHex(p.h,Math.max(8,p.s*.2),10);
+
+    const muted=mode==="dark"
+        ?hslToHex(p.h,Math.max(8,p.s*.2),69)
+        :hslToHex(p.h,Math.max(10,p.s*.25),40);
+
+    const inputBg=mode==="dark"
+        ?mixColors(surface2,secondary,.2)
+        :mixColors(surface2,primary,.12);
+
+    const tagBg=mode==="dark"
+        ?mixColors(surface2,accent,.24)
+        :mixColors(surface2,accent,.3);
+
+    const tagText=mode==="dark"
+        ?readableText(tagBg)
+        :readableText(tagBg);
+
+    const primarySoft=mode==="dark"
+        ?mixColors(surface,primary,.48)
+        :mixColors(surface,primary,.2);
+
+    const accentSoft=mode==="dark"
+        ?mixColors(surface,accent,.38)
+        :mixColors(surface,accent,.25);
+
+    // A richer hero background that uses both primary and secondary.
+    const heroBackground=mode==="dark"
+        ?mixColors(primary,secondary,.32)
+        :mixColors(primary,secondary,.12);
+
+    return{
+        page,surface,surface2,border,text,muted,inputBg,
+        tagBg,tagText,primary,secondary,accent,
+        heroText:readableText(heroBackground),
+        buttonText:readableText(primary),
+        primarySoft,accentSoft,
+        shadow:mode==="dark"
+            ?"0 15px 40px rgba(0,0,0,.28)"
+            :"0 15px 40px rgba(0,0,0,.09)"
+    };
+}
+
+function cssName(key){
+    return "--"+key.replace(/[A-Z]/g,m=>"-"+m.toLowerCase());
+}
+
+function themeCss(theme){
+    return Object.entries(theme)
+        .map(([k,v])=>`    ${cssName(k)}: ${v};`)
+        .join("\n");
+}
+
+function createRootCSS(palette){
+    return`:root {\n${themeCss(generateTheme(pale
