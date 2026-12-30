@@ -418,7 +418,8 @@ const palettes=[
 {name:"Amethyst Garden",tags:["#purple","#nature","#elegant"],colors:["#5B2A86","#E8DCC8","#2F5D3A"]},
 {name:"Blue Horizon",tags:["#blue","#ocean","#modern"],colors:["#6BAED6","#3182BD","#08519C"]},
 {name:"Violet Pulse",tags:["#violet","#purple","#creative"],colors:["#1C1CB5","#5E129E","#A80084"]},
-{name:"Pink Spectrum",tags:["#pink","#magenta","#soft"],colors:["#E600A9","#FF73DF","#F2E6F2"]}
+{name:"Pink Spectrum",tags:["#pink","#magenta","#soft"],colors:["#E600A9","#FF73DF","#F2E6F2"]},
+{name:"Obsidian Glass",tags:["#dark","#tech","#modern"],colors:["#09090B","#27272A","#22D3EE"]},
 ];
 const defaultPalette=[...palettes[0].colors];
 const isValidPalette=v=>Array.isArray(v)&&v.length===3&&v.every(c=>typeof c==="string"&&/^#[0-9a-f]{6}$/i.test(c));
